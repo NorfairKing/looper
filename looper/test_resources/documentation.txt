@@ -48,12 +48,12 @@
     # [32mor null[m
     [33m<boolean>[m
   [34mphase of the example looper in seconds[m
-  default: [33m60s[m
+  default: [33m60[m
   [37mexample.phase[m:
     # [32mor null[m
     [33m<number>[m
   [34mperiod of the example looper in seconds[m
-  default: [33m3600s[m
+  default: [33m3600[m
   [37mexample.period[m:
     # [32mor null[m
     [33m<number>[m

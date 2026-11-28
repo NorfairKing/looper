@@ -163,15 +163,16 @@
     "opt-env-conf": {
       "flake": false,
       "locked": {
-        "lastModified": 1796389623,
-        "narHash": "sha256-aCQk+cVEbWep86RtmPkLKRPw1ZaJb8lmkx8EIRTgtwc=",
+        "lastModified": 1796991968,
+        "narHash": "sha256-wI2+peE6IhLdp8t3m7cBC4s0rxs7M3lXtJQZVCbG1EQ=",
         "owner": "NorfairKing",
         "repo": "opt-env-conf",
-        "rev": "3c911fa6911da07f11c64a93a125de4b18c2b401",
+        "rev": "f3011c1321e63fa7ca1f45322a469cfb67dacb57",
         "type": "github"
       },
       "original": {
         "owner": "NorfairKing",
+        "ref": "codec-rendered-defaults",
         "repo": "opt-env-conf",
         "type": "github"
       }
