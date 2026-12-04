@@ -17,6 +17,7 @@
     fast-myers-diff.flake = false;
     validity.url = "github:NorfairKing/validity";
     validity.flake = false;
+    release-to-hackage.url = "github:NorfairKing/release-to-hackage";
   };
 
   outputs =
@@ -31,6 +32,7 @@
     , sydtest
     , opt-env-conf
     , validity
+    , release-to-hackage
     }:
     let
       system = "x86_64-linux";
@@ -54,7 +56,12 @@
     {
       overrides.${system} = pkgs.callPackage ./nix/overrides.nix { };
       overlays.${system} = import ./nix/overlay.nix;
-      packages.${system}.default = haskellPackages.looper;
+      packages.${system} = {
+        default = haskellPackages.looper;
+        release-to-hackage = release-to-hackage.lib.${system}.makeHackageRelease {
+          packages = { inherit (haskellPackages) looper; };
+        };
+      };
       checks.${system} =
         let
           backwardCompatibilityCheckFor = nixpkgs: (haskellPackagesFor nixpkgs).looper;
