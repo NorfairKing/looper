@@ -1,7 +1,8 @@
 {
   description = "looper";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
+    nixpkgs-26_05.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
     nixpkgs-25_11.url = "github:NixOS/nixpkgs?ref=nixos-25.11";
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
     autodocodec.url = "github:NorfairKing/autodocodec";
@@ -21,6 +22,7 @@
   outputs =
     { self
     , nixpkgs
+    , nixpkgs-26_05
     , nixpkgs-25_11
     , pre-commit-hooks
     , autodocodec
@@ -55,9 +57,10 @@
       packages.${system}.default = haskellPackages.looper;
       checks.${system} =
         let
-          backwardCompatibilityCheckFor = nixpkgs: (haskellPackagesFor nixpkgs).autodocodecRelease;
+          backwardCompatibilityCheckFor = nixpkgs: (haskellPackagesFor nixpkgs).looper;
           allNixpkgs = {
             inherit
+              nixpkgs-26_05
               nixpkgs-25_11;
           };
           backwardCompatibilityChecks = pkgs.lib.mapAttrs (_: nixpkgs: backwardCompatibilityCheckFor nixpkgs) allNixpkgs;
