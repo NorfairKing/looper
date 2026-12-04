@@ -1,6 +1,4 @@
-.stack-work/
 *~
 result*
-stack.yaml.lock
 .pre-commit-config.yaml
 dist-newstyle/
